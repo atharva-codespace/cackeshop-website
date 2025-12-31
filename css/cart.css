@@ -1,0 +1,211 @@
+
+body{
+    font-family: "Baloo Bhai 2", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+}
+/* Navbar Styling */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(233, 221, 0, 0.9); /* Slight transparency */
+    padding: 10px 20px;
+    position: fixed;
+    width: 98%;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.navbar .site-logo img {
+    max-width: 179px;
+}
+
+.navbar .nav-links {
+    display: flex;
+    gap: 20px; /* Thoda gap bada diya taaki spacing sahi lage */
+    
+    
+}
+
+.navbar a {
+    padding: 10px 15px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.navbar a:hover {
+    background-color: #ddd;
+    color: black;
+    border-radius: 4px;
+}
+
+
+/* ====== Cart Section ====== */
+.cart-section {
+    padding: 50px;
+    background-color: #fafafa; /* Light off-white background */
+}
+
+.cart-section h2 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: #2e5f3e;
+}
+
+.cart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 800px;
+    margin: 100px;
+}
+
+.cart-item {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.cart-item:hover {
+    transform: translateY(-5px);
+}
+
+.cart-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.item-info h3 {
+    font-size: 20px;
+    color: #2e5f3e;
+    margin-bottom: 5px;
+}
+
+.item-info p {
+    font-size: 16px;
+    color: #777;
+}
+
+/* ====== Quantity Controls ====== */
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-btn {
+    background-color: #ffcc00;
+    color: #000;
+    border: none;
+    padding: 8px 14px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.quantity-btn:hover {
+    background-color: #ffb300;
+}
+
+.quantity {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* ====== Remove Button ====== */
+.remove-btn {
+    background-color: #e74c3c;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.remove-btn:hover {
+    background-color: #c0392b;
+}
+
+/* ====== Total Section ====== */
+.cart-total {
+    text-align: right;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 20px;
+    color: #2e5f3e;
+}
+
+/* ====== Checkout Button ====== */
+.checkout-btn {
+    background-color: rgba(233, 221, 0);
+    color: #fff;
+    padding: 12px 24px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: block;
+    margin: 20px auto;
+    width: 100%;
+    max-width: 300px;
+    transition: background-color 0.3s ease;
+}
+
+.checkout-btn:hover {
+    background-color:rgba(233, 221, 0); 
+}
+
+/* Footer Styling */
+.footer {
+    background-color: rgba(0, 0, 0, 0.8); /* Transparent black background */
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: 20px;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: #e7e700; /* Matching yellow tone */
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+}
+
+.footer p {
+    font-size: 14px;
+    opacity: 0.8;
+}

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - Sweet Delights</title>
+    <style>
+        :root {
+            --primary-color: #e91e63;
+            --secondary-color: #ffcdd2;
+            --accent-color: #ff9800;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff9fa;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .confirmation-container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.1);
+            padding: 40px;
+            max-width: 700px;
+            width: 90%;
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+            border: 1px solid #ffe5ea;
+        }
+        
+        .confirmation-header {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .confirmation-icon {
+            font-size: 100px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            animation: bounce 1s infinite alternate;
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            margin: 0 0 10px 0;
+            font-size: 2.2rem;
+        }
+        
+        .order-number {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .order-details-container {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .order-summary, .delivery-info {
+            flex: 1;
+            background: #fff9fb;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+        }
+        
+        .order-summary h3, .delivery-info h3 {
+            color: var(--primary-color);
+            border-bottom: 2px dashed var(--secondary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .total-amount {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed var(--secondary-color);
+        }
+        
+        .delivery-time {
+            background: #fff5e6;
+            color: #e65100;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        
+        .thank-you-message {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin: 25px 0;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: #c2185b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.2);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .social-share {
+            margin-top: 30px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+        
+        @media (max-width: 768px) {
+            .order-details-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="confirmation-container">
+        <div class="confirmation-header">
+            <div class="confirmation-icon">🎂</div>
+            <h1>Order Confirmed!</h1>
+            <div class="order-number">Order #DL<span id="orderId"></span></div>
+        </div>
+        
+        <div class="thank-you-message">
+            <p>Thank you <strong><span id="customerName"></span></strong> for your sweet order! 🍰</p>
+            <p>We've received your order and our bakers are already preparing your delicious treats with love.</p>
+        </div>
+        
+        <div class="order-details-container">
+            <div class="order-summary">
+                <h3>Your Order</h3>
+                <div id="orderItems"></div>
+                <div class="total-amount">Total: <span id="orderTotal"></span></div>
+            </div>
+            
+            <div class="delivery-info">
+                <h3>Delivery Information</h3>
+                <p><strong>Payment Method:</strong> <span id="paymentMethod"></span></p>
+                <p><strong>Delivery Address:</strong> <span id="deliveryAddress"></span></p>
+                <p><strong>Contact Number:</strong> <span id="contactNumber"></span></p>
+                <div class="delivery-time">
+                    Estimated Delivery: <span id="deliveryTime"></span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="thank-you-message">
+            <p>We'll send a confirmation email to <strong><span id="customerEmail"></span></strong> shortly.</p>
+            <p>For any questions about your order, please contact us at <strong>info@example.com</strong></p>
+        </div>
+        
+        <div class="social-share">
+            <p>Share your sweet moment with friends!</p>
+            <!-- Add social sharing buttons here -->
+        </div>
+        
+        <div class="action-buttons">
+            <a href="menu.html" class="btn btn-primary">Continue Shopping</a>
+            <a href="index.html" class="btn btn-secondary">Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Debug - show raw localStorage data
+            console.log('Raw localStorage:', localStorage.getItem('orderDetails'));
+            
+            // 2. Parse with error handling
+            let orderData;
+            try {
+                orderData = JSON.parse(localStorage.getItem('orderDetails')) || {};
+                console.log('Parsed orderData:', orderData);
+            } catch (e) {
+                console.error('Parse error:', e);
+                orderData = {};
+            }
+            
+            // 3. Ensure products array exists
+            if (!Array.isArray(orderData.products)) {
+                orderData.products = [];
+                console.warn('Reset products to empty array');
+            }
+            
+            // 4. Display products
+            const orderItemsEl = document.getElementById('orderItems');
+            orderItemsEl.innerHTML = '';
+            
+            let calculatedTotal = 0;
+            orderData.products.forEach(item => {
+                const quantity = item.quantity || 1;
+                const price = item.price || 0;
+                const itemTotal = quantity * price;
+                calculatedTotal += itemTotal;
+                
+                const itemEl = document.createElement('div');
+                itemEl.className = 'order-item';
+                itemEl.innerHTML = `
+                    <span>${item.name || 'Unknown Item'} × ${quantity}</span>
+                    <span>₹${itemTotal.toFixed(2)}</span>
+                    <button onclick="removeItem('${encodeURIComponent(item.name)}')">Remove</button>
+                `;
+                orderItemsEl.appendChild(itemEl);
+            });
+            
+            // 5. Fallback if no items
+            if (orderData.products.length === 0) {
+                orderItemsEl.innerHTML = `
+                    <div class="order-item">
+                        <span>No items in order</span>
+                        <span>₹0.00</span>
+                    </div>
+                `;
+            }
+            
+            // 6. Display other info
+            document.getElementById('customerName').textContent = orderData.name || 'Not provided';
+            document.getElementById('contactNumber').textContent = orderData.contact || 'Not provided';
+            document.getElementById('deliveryAddress').textContent = orderData.address || 'Not provided';
+            document.getElementById('paymentMethod').textContent = orderData.paymentMethod || 'Cash on Delivery';
+            document.getElementById('orderTotal').textContent = `₹${calculatedTotal.toFixed(2)}`;
+            
+            // 7. Calculate delivery time
+            const now = new Date();
+            now.setHours(now.getHours() + 2);
+            document.getElementById('deliveryTime').textContent = 
+                now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            // 8. Final verification
+            console.log('Final display values:', {
+                products: orderData.products,
+                total: calculatedTotal,
+                customerName: orderData.name,
+                contact: orderData.contact,
+                address: orderData.address
+            });
+        });
+    
+        function removeItem(itemName) {
+            // Retrieve the current order data
+            let orderData = JSON.parse(localStorage.getItem('orderDetails')) || {};
+            
+            // Filter out the item to be removed
+            orderData.products = orderData.products.filter(item => item.name !== decodeURIComponent(itemName));
+            
+            // Update localStorage
+            localStorage.setItem('orderDetails', JSON.stringify(orderData));
+            
+            // Reload the page to reflect changes
+            location.reload();
+        }
+    </script>
+</body>
+</html>

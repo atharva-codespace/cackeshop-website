@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            flex-direction: column;
+        }
+        .container {
+             width: 180px;/* Adjust width as needed */
+            
+            max-width: 800px; /* Set a max width to prevent it from getting too wide */
+            margin: auto; /* Center it horizontally */
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            height: 800px;
+          
+                min-height: 1000px; /* Increase height */
+            
+        }
+        
+        #order-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 95%; /* Increased width slightly */
+            max-width: 600px; /* Increased max-width */
+            margin: auto;
+           
+        }
+        
+        #product-image {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            margin: auto;
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+          
+        }
+        
+        input, textarea, select {
+            width: 90%;
+            max-width: 400px;
+        }
+        
+        button {
+            width: 90%;
+            max-width: 400px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .navbar-dark .navbar-nav .nav-link {
+            font-family: 'Oswald', sans-serif;
+            padding: 30px 15px;
+            font-size: 18px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: var(--light);
+            outline: none;
+            transition: .5s;
+        }
+        
+        .sticky-top.navbar-dark .navbar-nav .nav-link {
+            padding: 20px 15px;
+        }
+        
+        .navbar-dark .navbar-nav .nav-link:hover,
+        .navbar-dark .navbar-nav .nav-link.active {
+            color: var(--primary);
+        }
+        
+        @media (max-width: 991.98px) {
+            .navbar-dark .navbar-nav .nav-link  {
+                padding: 10px 0;
+            }
+        }
+        
+    </style>
+    <meta charset="utf-8">
+    <title>CakeZone - Cake Shop Website Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Oswald:wght@500;600;700&family=Pacifico&display=swap" rel="stylesheet"> 
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+   
+
+
+    <!-- Page Header Start -->
+    <br>
+    <Br>
+    <br>
+    <Br>
+        <br>
+        <br>
+        <Br>
+        <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+    
+    <div class="container-fluid bg-dark bg-img p-5 mb-5">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="display-4 text-uppercase text-white">Your Order</h1>
+               
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Page Header End -->
+<center>
+    
+  <!-- Main Content -->
+<div class="container mt-5" 
+style="height: auto; min-height: 600px; width: 700px; padding: 20px; background: white; 
+       border-radius: 10px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);">
+
+<!-- Order Summary -->
+<div id="order-container" class="mb-4 p-3" 
+    style="width: 100%; background: #f9f9f9; border-radius: 10px; text-align: center;">
+   <h1>Order Summary</h1>
+   <div id="cake-container">
+       <!-- Products will be added here dynamically -->
+   </div>
+   <div id="total-price" style="font-weight: bold; font-size: 1.2rem; margin-top: 15px;">
+       Total: ₹0
+   </div>
+
+   <label for="cake-options"></label>
+   <select id="cake-options" class="form-select" style="width: 200px; margin: auto;" onchange="handleCakeSelection()">
+       <option value="">-- Options --</option>
+       <option value="add">Add More Cakes</option>
+       <option value="clear">Remove Cake</option>
+   </select>
+</div>
+
+<!-- User Input Form -->
+<h2>Enter Your Details</h2>
+<form id="order-form">
+   <div class="mb-3" style="width:380px;">
+       <label for="name" class="form-label">Full Name:</label>
+       <input type="text" id="name" name="name" class="form-control" required>
+   </div>
+   
+   <div class="mb-3" style="width:380px;">
+       <label for="contact" class="form-label">Contact Number:</label>
+       <input type="text" id="contact" name="contact" class="form-control" required>
+   </div>
+
+   <div class="mb-3" style="width:380px;">
+       <label for="address" class="form-label">Address:</label>
+       <textarea id="address" name="address" class="form-control" required></textarea>
+   </div>
+
+   <div class="mb-3" style="width:380px;">
+       <label for="payment-method" class="form-label">Select Payment Method:</label>
+       <select id="payment-method" name="payment-method" class="form-select" required>
+           <option value="Cash on Delivery">Cash on Delivery</option>
+           <option value="Online Payment">Online Payment</option>
+       </select>
+   </div>
+   
+
+   
+   <a href="procced.html" class="square-proceed-btn" style="width:200px;">Proceed</a>
+
+<style>
+.square-proceed-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #c25918; /* Pink color */
+    color: white;
+    text-decoration: none;
+    border-radius: 4px; /* Slightly rounded corners */
+    font-weight: bold;
+    text-align: center;
+    width: 120px; /* Fixed width for square shape */
+    height: 50px; /* Fixed height */
+    line-height: 27px; /* Vertically center text */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.square-proceed-btn:hover {
+    background-color: #c25918; /* Darker pink on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.square-proceed-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 3px rgba(0,0,0,0.2);
+}
+</style>
+</form>
+</div>
+
+<script>
+    // Store all ordered products
+    let orderedProducts = [];
+    
+    // Function to add a product to the order
+    function addProductToOrder(productName, price, imageUrl, replace = false) {
+        if (replace) {
+            // Replace existing order
+            orderedProducts = [{
+                name: productName,
+                price: parseFloat(price),
+                image: imageUrl,
+                quantity: 1
+            }];
+        } else {
+            // Add to existing order
+            const existingProduct = orderedProducts.find(p => p.name === productName);
+            
+            if (existingProduct) {
+                existingProduct.quantity += 1;
+            } else {
+                orderedProducts.push({
+                    name: productName,
+                    price: parseFloat(price),
+                    image: imageUrl,
+                    quantity: 1
+                });
+            }
+        }
+        
+        updateOrderDisplay();
+    }
+    
+    // Function to remove a product from the order
+    function removeProductFromOrder(productName) {
+        const productIndex = orderedProducts.findIndex(p => p.name === productName);
+        
+        if (productIndex !== -1) {
+            if (orderedProducts[productIndex].quantity > 1) {
+                orderedProducts[productIndex].quantity -= 1;
+            } else {
+                orderedProducts.splice(productIndex, 1);
+            }
+            updateOrderDisplay();
+        }
+    }
+    
+    // Function to update the order display
+    function updateOrderDisplay() {
+        const cakeContainer = document.getElementById('cake-container');
+        const totalPriceElement = document.getElementById('total-price');
+        
+        cakeContainer.innerHTML = '';
+        
+        if (orderedProducts.length === 0) {
+            cakeContainer.innerHTML = '<p style="text-align:center; font-weight:bold;">No cakes selected</p>';
+            totalPriceElement.textContent = 'Total: ₹0';
+            return;
+        }
+        
+        let totalPrice = 0;
+        
+        orderedProducts.forEach(product => {
+            const productTotal = product.price * product.quantity;
+            totalPrice += productTotal;
+            
+            const productDiv = document.createElement('div');
+            productDiv.className = 'product-item mb-3 p-2';
+            productDiv.style.borderBottom = '1px solid #ddd';
+            productDiv.style.textAlign = 'left';
+            
+            productDiv.innerHTML = `
+                <div style="display: flex; align-items: center;">
+                    <img src="${product.image}" alt="${product.name}" 
+                         style="width: 80px; height: 80px; object-fit: cover; margin-right: 15px;">
+                    <div style="flex-grow: 1;">
+                        <h5>${product.name}</h5>
+                        <p>Price: ₹${product.price.toFixed(2)} x ${product.quantity} = ₹${productTotal.toFixed(2)}</p>
+                    </div>
+                    <div>
+                        <button onclick="removeProductFromOrder('${product.name}')" class="btn btn-sm btn-outline-danger">-</button>
+                        <span style="margin: 0 10px;">${product.quantity}</span>
+                        <button onclick="addProductToOrder('${product.name}', ${product.price}, '${product.image}')" class="btn btn-sm btn-outline-success">+</button>
+                    </div>
+                </div>
+            `;
+            
+            cakeContainer.appendChild(productDiv);
+        });
+        
+        totalPriceElement.textContent = `Total: ₹${totalPrice.toFixed(2)}`;
+    }
+    
+    function handleCakeSelection() {
+        const selectedValue = document.getElementById("cake-options").value;
+        
+        if (selectedValue === "clear") {
+            orderedProducts = [];
+            updateOrderDisplay();
+        } else if (selectedValue === "add") {
+            // Store current order in localStorage before redirecting
+            localStorage.setItem('currentOrder', JSON.stringify(orderedProducts));
+            window.location.href = "menu.html";
+        }
+    }
+    
+    // When page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        // Check for URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const productName = urlParams.get('product');
+        const price = urlParams.get('price');
+        const imageUrl = urlParams.get('image');
+    
+        // Check for existing order in localStorage
+        const savedOrder = localStorage.getItem('currentOrder');
+        if (savedOrder) {
+            orderedProducts = JSON.parse(savedOrder);
+            localStorage.removeItem('currentOrder');
+        }
+    
+        // Add new product if coming from menu
+        if (productName && price && imageUrl) {
+            addProductToOrder(productName, price, imageUrl, !savedOrder);
+        }
+    
+        // Handle form submission
+        document.getElementById('order-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const contact = document.getElementById('contact').value;
+            const address = document.getElementById('address').value;
+            const paymentMethod = document.getElementById('payment-method').value;
+    
+            const orderData = {
+                products: orderedProducts,
+                name: name,
+                contact: contact,
+                address: address,
+                paymentMethod: paymentMethod,
+                totalPrice: orderedProducts.reduce((sum, product) => sum + (product.price * product.quantity), 0)
+            };
+    
+            localStorage.setItem("orderDetails", JSON.stringify(orderData));
+            window.location.href = "confirmation.html";
+        });
+    });
+    </script>
+
+<!-- Styles -->
+<style>
+
+    #remove-product, #add-another {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        font-size: 14px;
+        cursor: pointer;
+        width:79px;
+    }
+    
+    #add-another {
+        background-color: #4eee26; /* Blue color */
+    }
+    
+    #remove-product:hover {
+        background-color: #c82333;
+    }
+    
+    #add-another:hover {
+        background-color: #0056b3;
+    }
+    #remove-product {
+        background-color: #35dc46;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        font-size: 14px;
+        cursor: pointer;
+        float: right; /* Align to the right */
+        margin-top: 10px;
+        width:79px;
+    }
+
+    #remove-product:hover {
+        background-color: #c82333;
+    }
+
+    .container {
+        max-width: 700px;
+        margin: auto;
+    }
+</style>
+</center>
+
+    
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-primary border-inner py-3 fs-4 back-to-top"><i class="bi bi-arrow-up"></i></a>
+ 
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+
+    <br>
+    <br>
+    <br>
+    <div  style=" color:rgb(14, 55, 121); font-size:30px;"">
+     <a href="index.html"><h1><u>Back To Home page</u></h1></a>
+        
+        </div>
+
+    
+</body>
+
+</html>

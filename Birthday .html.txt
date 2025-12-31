@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Cakes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #fff5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: #ff6b88;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .cake-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .cake-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .cake-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .cake-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .cake-info {
+            padding: 20px;
+        }
+        
+        .cake-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #ff6b88;
+        }
+        
+        .cake-desc {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .cake-price {
+            font-weight: bold;
+            color: #ff4757;
+            font-size: 1.2rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #ff6b88;
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        @media (max-width: 768px) {
+            .cake-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Birthday Cakes</h1>
+            <p class="subtitle">Make your special day even sweeter with our delicious creations</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="cake-grid">
+            <!-- Cake 1 -->
+            <div class="cake-card">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587" alt="Chocolate Cake" class="cake-img">
+                <div class="cake-info">
+                    <h3 class="cake-title">Chocolate Fantasy</h3>
+                    <p class="cake-desc">Rich chocolate cake with layers of fudge filling, covered in chocolate ganache and decorated with chocolate shavings.</p>
+                    <p class="cake-price">₹1,299</p>
+                </div>
+            </div>
+            
+            <!-- Cake 2 -->
+            <div class="cake-card">
+                <img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec" alt="Vanilla Cake" class="cake-img">
+                <div class="cake-info">
+                    <h3 class="cake-title">Vanilla Dream</h3>
+                    <p class="cake-desc">Classic vanilla sponge with vanilla buttercream frosting, decorated with fresh flowers and edible pearls.</p>
+                    <p class="cake-price">₹1,099</p>
+                </div>
+            </div>
+            
+            <!-- Cake 3 -->
+            <div class="cake-card">
+                <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b" alt="Red Velvet Cake" class="cake-img">
+                <div class="cake-info">
+                    <h3 class="cake-title">Red Velvet Delight</h3>
+                    <p class="cake-desc">Moist red velvet cake with cream cheese frosting, topped with red velvet crumbs and white chocolate curls.</p>
+                    <p class="cake-price">₹1,499</p>
+                </div>
+            </div>
+            
+            <!-- Cake 4 -->
+            <div class="cake-card">
+                <img src="https://images.unsplash.com/photo-1606890737304-57a1ea8c5b73" alt="Rainbow Cake" class="cake-img">
+                <div class="cake-info">
+                    <h3 class="cake-title">Rainbow Surprise</h3>
+                    <p class="cake-desc">Colorful vanilla layers with rainbow sprinkles throughout, covered in smooth vanilla buttercream.</p>
+                    <p class="cake-price">₹1,699</p>
+                </div>
+            </div>
+            
+            <!-- Cake 5 -->
+            <div class="cake-card">
+                <img src="https://images.unsplash.com/photo-1542826438-bd32f43d626f" alt="Butterscotch Cake" class="cake-img">
+                <div class="cake-info">
+                    <h3 class="cake-title">Butterscotch Bliss</h3>
+                    <p class="cake-desc">Butterscotch flavored cake with caramel filling, topped with butterscotch chips and caramel drizzle.</p>
+                    <p class="cake-price">₹1,399</p>
+                </div>
+            </div>
+            
+            <!-- Cake 6 -->
+            <div class="cake-card">
+                <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d" alt="Fruit Cake" class="cake-img">
+                <div class="cake-info">
+                    <h3 class="cake-title">Fresh Fruit Fantasy</h3>
+                    <p class="cake-desc">Vanilla sponge with fresh cream and seasonal fruits, decorated with a fruit medley on top.</p>
+                    <p class="cake-price">₹1,599</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 CakeZone. All rights reserved.</p>
+            <p>Custom cakes available for all occasions!</p>
+        </div>
+    </footer>
+</body>
+</html>
